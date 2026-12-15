@@ -1,0 +1,122 @@
+[
+  {
+    "id": "KB-001",
+    "title": "Standard Refund Policy and 14-Day Eligibility Window",
+    "category": "Billing & Refunds",
+    "last_updated": "2026-10-01",
+    "tags": ["refund", "cancellation", "money-back", "14-day"],
+    "content": "CloudDesk offers a full refund on first-time monthly and annual paid subscriptions if requested within 14 calendar days of the initial charge. Renewal charges and add-on seat purchases are non-refundable unless a verified billing error occurred. Approved refunds are processed back to the original payment method within 5 to 7 business days."
+  },
+  {
+    "id": "KB-002",
+    "title": "Billing Cycles, Proration, and Seat Changes",
+    "category": "Billing & Refunds",
+    "last_updated": "2026-10-01",
+    "tags": ["proration", "seats", "upgrade", "downgrade", "billing"],
+    "content": "When you add paid seats or upgrade your plan mid-cycle, CloudDesk charges a prorated amount for the remaining days of your current billing period. When you remove seats or downgrade, changes take effect at the start of the next billing cycle and unused time is not refunded as cash."
+  },
+  {
+    "id": "KB-003",
+    "title": "Failed Payments and Grace Period Policy",
+    "category": "Billing & Refunds",
+    "last_updated": "2026-10-01",
+    "tags": ["failed payment", "grace period", "card declined", "suspension"],
+    "content": "If a scheduled renewal payment fails, CloudDesk automatically retries the card up to 3 times over a 7-day grace period and emails the workspace billing admin after each attempt. If payment is still unresolved after day 7, the workspace is downgraded to read-only mode until a valid payment method is added."
+  },
+  {
+    "id": "KB-004",
+    "title": "Subscription Plans and Seat Limits",
+    "category": "Subscriptions & Plans",
+    "last_updated": "2026-10-05",
+    "tags": ["plans", "starter", "pro", "enterprise", "seats", "pricing"],
+    "content": "CloudDesk offers three tiers: Starter (free for up to 3 members, 5 GB storage), Pro ($15 per user/month billed monthly or $12 per user/month billed annually, up to 100 members, 100 GB storage), and Enterprise (custom pricing, unlimited members, dedicated support, and SAML SSO)."
+  },
+  {
+    "id": "KB-005",
+    "title": "Free Trial Duration and Automatic Conversion",
+    "category": "Subscriptions & Plans",
+    "last_updated": "2026-10-05",
+    "tags": ["trial", "pro trial", "credit card", "expiration"],
+    "content": "New workspaces receive a 14-day free trial of the Pro plan without requiring a credit card upfront. At the end of day 14, if no payment method has been added, the workspace automatically transitions to the free Starter tier without deleting existing files, though workspaces exceeding 3 members become view-only until members are reduced or Pro is purchased."
+  },
+  {
+    "id": "KB-006",
+    "title": "Non-Profit and Educational Discounts",
+    "category": "Subscriptions & Plans",
+    "last_updated": "2026-10-05",
+    "tags": ["discount", "nonprofit", "education", "student"],
+    "content": "Verified registered non-profit organizations and accredited educational institutions receive a 40% discount on annual Pro plans. Discounts cannot be combined with other promotional coupons and require verification documentation submitted to billing@clouddesk.example prior to annual renewal."
+  },
+  {
+    "id": "KB-007",
+    "title": "Two-Factor Authentication (2FA) Requirements",
+    "category": "Account & Security",
+    "last_updated": "2026-10-10",
+    "tags": ["2fa", "mfa", "authenticator", "security", "recovery codes"],
+    "content": "CloudDesk supports TOTP authenticator apps and hardware security keys (WebAuthn) for Two-Factor Authentication; SMS-based 2FA is not supported. Workspace admins on Pro and Enterprise plans can enforce mandatory 2FA for all members. Users receive 10 single-use recovery codes when enabling 2FA."
+  },
+  {
+    "id": "KB-008",
+    "title": "Single Sign-On (SSO) and Session Timeouts",
+    "category": "Account & Security",
+    "last_updated": "2026-10-10",
+    "tags": ["sso", "saml", "session", "timeout", "enterprise"],
+    "content": "SAML 2.0 Single Sign-On (Okta, Azure AD, Google Workspace) is available exclusively on the Enterprise plan. Default web session lifetimes are 14 days of inactivity, though Pro and Enterprise admins can configure custom idle timeouts between 15 minutes and 30 days."
+  },
+  {
+    "id": "KB-009",
+    "title": "Password Policy and Account Lockout Rules",
+    "category": "Account & Security",
+    "last_updated": "2026-10-10",
+    "tags": ["password", "lockout", "brute force", "reset"],
+    "content": "User passwords must be at least 12 characters long and include at least one uppercase letter, one lowercase letter, and one digit or symbol. Five consecutive failed login attempts lock the account for 15 minutes; users can unlock early by completing an email password reset link."
+  },
+  {
+    "id": "KB-010",
+    "title": "Data Encryption and Hosting Regions",
+    "category": "Data & Privacy",
+    "last_updated": "2026-10-12",
+    "tags": ["encryption", "tls", "aes", "region", "eu", "us"],
+    "content": "All customer data in CloudDesk is encrypted in transit using TLS 1.3 and encrypted at rest using AES-256. Starter and Pro workspaces are hosted in the US-East region by default, while Enterprise customers may select EU-Central (Frankfurt) data residency during workspace creation."
+  },
+  {
+    "id": "KB-011",
+    "title": "Workspace Deletion and Data Retention Schedule",
+    "category": "Data & Privacy",
+    "last_updated": "2026-10-12",
+    "tags": ["deletion", "retention", "backup", "purge"],
+    "content": "When a workspace owner initiates deletion, the workspace enters a 30-day soft-delete recovery window during which an owner can restore all data. After 30 days, primary workspace data is permanently purged, and encrypted database backups age out completely within an additional 14 days."
+  },
+  {
+    "id": "KB-012",
+    "title": "GDPR Data Export and Subprocessor Access",
+    "category": "Data & Privacy",
+    "last_updated": "2026-10-12",
+    "tags": ["gdpr", "export", "compliance", "dpa"],
+    "content": "Workspace owners can trigger a full JSON and file attachment export from Settings > Data Export; exports for workspaces under 50 GB typically finish within 2 hours and remain downloadable for 7 days. A signed Data Processing Addendum (DPA) is available on all paid plans."
+  },
+  {
+    "id": "KB-013",
+    "title": "Public REST API Rate Limits by Plan",
+    "category": "API & Limits",
+    "last_updated": "2026-10-15",
+    "tags": ["api", "rate limit", "requests", "429", "throttling"],
+    "content": "CloudDesk enforces per-workspace API rate limits: Starter allows 60 requests per minute, Pro allows 600 requests per minute, and Enterprise allows 3,000 requests per minute. Exceeding the limit returns HTTP 429 with a Retry-After header specifying seconds until reset."
+  },
+  {
+    "id": "KB-014",
+    "title": "Webhook Delivery and Automatic Retries",
+    "category": "API & Limits",
+    "last_updated": "2026-10-15",
+    "tags": ["webhook", "retry", "hmac", "timeout"],
+    "content": "Outbound webhooks require an HTTPS endpoint and must respond with a 2xx status code within 5 seconds. Failed deliveries are retried up to 5 times using exponential backoff over 24 hours. All webhook payloads include an HMAC-SHA256 signature in the X-CloudDesk-Signature header."
+  },
+  {
+    "id": "KB-015",
+    "title": "File Upload Size Limits and Supported Attachments",
+    "category": "API & Limits",
+    "last_updated": "2026-10-15",
+    "tags": ["upload", "file size", "attachment", "blocked"],
+    "content": "Maximum single-file upload size is 25 MB on Starter, 250 MB on Pro, and 2 GB on Enterprise. Executable binaries (.exe, .bat, .sh, .msi) are blocked across all plans for malware protection."
+  }
+]

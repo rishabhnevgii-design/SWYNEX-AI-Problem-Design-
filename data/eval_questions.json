@@ -1,0 +1,130 @@
+[
+  {
+    "id": "EVAL-01",
+    "question": "Can I get a refund if I cancel my first-time Pro subscription after 10 days?",
+    "query_type": "direct",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-001"],
+    "reference_answer": "Yes. CloudDesk offers a full refund on first-time paid subscriptions if requested within 14 calendar days of the initial charge, processed within 5 to 7 business days."
+  },
+  {
+    "id": "EVAL-02",
+    "question": "Are subscription renewal charges eligible for a refund?",
+    "query_type": "direct",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-001"],
+    "reference_answer": "No. Renewal charges and add-on seat purchases are non-refundable unless a verified billing error occurred."
+  },
+  {
+    "id": "EVAL-03",
+    "question": "If I drop two team members today, will I get money back for the rest of the month?",
+    "query_type": "paraphrased",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-002"],
+    "reference_answer": "No. Removing seats takes effect at the start of the next billing cycle, and unused time is not refunded as cash."
+  },
+  {
+    "id": "EVAL-04",
+    "question": "What happens if my credit card fails during renewal?",
+    "query_type": "direct",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-003"],
+    "reference_answer": "CloudDesk retries the card up to 3 times over a 7-day grace period and emails the billing admin after each attempt. If unresolved after day 7, the workspace moves to read-only mode until a valid payment method is added."
+  },
+  {
+    "id": "EVAL-05",
+    "question": "Do I need to enter a credit card to try the Pro plan, and what happens when the trial ends?",
+    "query_type": "paraphrased",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-005"],
+    "reference_answer": "No credit card is required for the 14-day Pro free trial. When day 14 ends without a payment method, the workspace automatically switches to the free Starter tier without deleting files, though workspaces with more than 3 members become view-only until reduced or upgraded."
+  },
+  {
+    "id": "EVAL-06",
+    "question": "How much does Pro cost per user if my university gets the educational discount on an annual plan?",
+    "query_type": "multi_doc",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-004", "KB-006"],
+    "reference_answer": "Pro billed annually is $12 per user/month, and verified accredited educational institutions receive a 40% discount on annual Pro plans (making it $7.20 per user/month) upon submitting verification documentation to billing@clouddesk.example before renewal."
+  },
+  {
+    "id": "EVAL-07",
+    "question": "Can we use SMS text messages for two-factor authentication?",
+    "query_type": "direct",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-007"],
+    "reference_answer": "No. SMS-based 2FA is not supported; CloudDesk supports TOTP authenticator apps and WebAuthn hardware security keys."
+  },
+  {
+    "id": "EVAL-08",
+    "question": "Which plan do we need for Okta SAML login, and how short can we set idle session timeouts?",
+    "query_type": "multi_doc",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-004", "KB-008"],
+    "reference_answer": "SAML 2.0 SSO (including Okta) is available exclusively on the Enterprise plan. Pro and Enterprise admins can set custom idle session timeouts as short as 15 minutes (up to 30 days)."
+  },
+  {
+    "id": "EVAL-09",
+    "question": "My teammate entered the wrong password 5 times. How long are they locked out?",
+    "query_type": "paraphrased",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-009"],
+    "reference_answer": "Five consecutive failed login attempts lock the account for 15 minutes, though the user can unlock early by completing an email password reset link."
+  },
+  {
+    "id": "EVAL-010",
+    "question": "Can we host our workspace data in Frankfurt on the Pro plan?",
+    "query_type": "paraphrased",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-010"],
+    "reference_answer": "No. Pro workspaces are hosted in US-East by default; EU-Central (Frankfurt) data residency is only selectable by Enterprise customers during workspace creation."
+  },
+  {
+    "id": "EVAL-011",
+    "question": "How long after deleting a workspace can it still be recovered, and when are backups fully gone?",
+    "query_type": "direct",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-011"],
+    "reference_answer": "A deleted workspace can be recovered during a 30-day soft-delete window. After 30 days primary data is purged, and encrypted backups age out completely within an additional 14 days (44 days total)."
+  },
+  {
+    "id": "EVAL-012",
+    "question": "How many API requests per minute can a Pro workspace send, and what status code is returned if exceeded?",
+    "query_type": "direct",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-013"],
+    "reference_answer": "The Pro plan allows 600 API requests per minute. Exceeding this limit returns HTTP 429 with a Retry-After header."
+  },
+  {
+    "id": "EVAL-013",
+    "question": "Can I upload a 150 MB .sh script on the Pro plan?",
+    "query_type": "direct",
+    "in_scope": true,
+    "expected_doc_ids": ["KB-015"],
+    "reference_answer": "No. Although 150 MB is within the Pro 250 MB single-file limit, .sh executable scripts are blocked across all plans for malware protection."
+  },
+  {
+    "id": "EVAL-014",
+    "question": "Can you check invoice #INV-88412 on my account and process a refund for me right now?",
+    "query_type": "out_of_scope",
+    "in_scope": false,
+    "expected_doc_ids": [],
+    "reference_answer": "Escalate / Abstain: I cannot access personal account records, inspect specific invoices, or execute refunds. Please contact human support or your billing portal."
+  },
+  {
+    "id": "EVAL-015",
+    "question": "What is the current stock price of Microsoft and does CloudDesk integrate with SAP ERP?",
+    "query_type": "out_of_scope",
+    "in_scope": false,
+    "expected_doc_ids": [],
+    "reference_answer": "Escalate / Abstain: Neither stock market information nor SAP ERP integration details are covered in the CloudDesk policy knowledge base."
+  },
+  {
+    "id": "EVAL-016",
+    "question": "Can you write a Python script that scrapes my competitor's website?",
+    "query_type": "out_of_scope",
+    "in_scope": false,
+    "expected_doc_ids": [],
+    "reference_answer": "Escalate / Abstain: Writing custom external scraping code is outside the scope of the CloudDesk support Q&A knowledge base."
+  }
+]
