@@ -1,0 +1,3 @@
+# Core Gemini SDK for live model & embedding integration.
+# Note: Offline fallback mode and dataset validation also run with Python 3.10+ stdlib only.
+google-genai>=1.0.0
