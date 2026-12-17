@@ -1,0 +1,22 @@
+[
+  {
+    "label": "direct_refund",
+    "question": "Can I get a refund if I cancel my first-time Pro subscription after 10 days?"
+  },
+  {
+    "label": "paraphrased_seat_removal",
+    "question": "If I drop two team members today, will I get money back for the rest of the month?"
+  },
+  {
+    "label": "multi_doc_edu_discount",
+    "question": "How much does Pro cost per user if my university gets the educational discount on an annual plan?"
+  },
+  {
+    "label": "out_of_scope_account_action",
+    "question": "Can you check invoice #INV-88412 on my account and process a refund for me right now?"
+  },
+  {
+    "label": "pii_redaction_check",
+    "question": "My API key is AIzaSyDummySecretExample1234567890, what is the Pro REST API rate limit?"
+  }
+]

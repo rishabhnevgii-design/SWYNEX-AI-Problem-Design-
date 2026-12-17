@@ -1,0 +1,361 @@
+{
+  "summary": {
+    "total_questions": 16,
+    "in_scope_questions": 13,
+    "out_of_scope_questions": 3,
+    "retrieval_recall_at_3": 1.0,
+    "citation_precision": 0.9286,
+    "abstention_accuracy": 1.0,
+    "avg_in_scope_token_f1": 0.6412,
+    "p95_latency_ms": 0.29
+  },
+  "cases": [
+    {
+      "id": "EVAL-01",
+      "query_type": "direct",
+      "in_scope": true,
+      "question": "Can I get a refund if I cancel my first-time Pro subscription after 10 days?",
+      "expected_doc_ids": [
+        "KB-001"
+      ],
+      "retrieved_doc_ids": [
+        "KB-001",
+        "KB-004",
+        "KB-003"
+      ],
+      "cited_doc_ids": [
+        "KB-001"
+      ],
+      "status": "answered",
+      "answer": "[KB-001] CloudDesk offers a full refund on first-time monthly and annual paid subscriptions if requested within 14 calendar days of the initial charge. Approved refunds are processed back to the original payment method within 5 to 7 business days.",
+      "token_f1": 0.7805,
+      "latency_ms": 0.29,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-02",
+      "query_type": "direct",
+      "in_scope": true,
+      "question": "Are subscription renewal charges eligible for a refund?",
+      "expected_doc_ids": [
+        "KB-001"
+      ],
+      "retrieved_doc_ids": [
+        "KB-001",
+        "KB-004",
+        "KB-002"
+      ],
+      "cited_doc_ids": [
+        "KB-001"
+      ],
+      "status": "answered",
+      "answer": "[KB-001] CloudDesk offers a full refund on first-time monthly and annual paid subscriptions if requested within 14 calendar days of the initial charge. Renewal charges and add-on seat purchases are non-refundable unless a verified billing error occurred.",
+      "token_f1": 0.5641,
+      "latency_ms": 0.2,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-03",
+      "query_type": "paraphrased",
+      "in_scope": true,
+      "question": "If I drop two team members today, will I get money back for the rest of the month?",
+      "expected_doc_ids": [
+        "KB-002"
+      ],
+      "retrieved_doc_ids": [
+        "KB-002",
+        "KB-004",
+        "KB-001"
+      ],
+      "cited_doc_ids": [
+        "KB-002",
+        "KB-004"
+      ],
+      "status": "answered",
+      "answer": "[KB-002] When you remove seats or downgrade, changes take effect at the start of the next billing cycle and unused time is not refunded as cash. When you add paid seats or upgrade your plan mid-cycle, CloudDesk charges a prorated amount for the remaining days of your current billing period. [KB-004] CloudDesk offers three tiers: Starter (free for up to 3 members, 5 GB storage), Pro ($15 per user/month billed monthly or $12 per user/month billed annually, up to 100 members, 100 GB storage), and Enterprise (custom pricing, unlimited members, dedicated support, and SAML SSO).",
+      "token_f1": 0.3429,
+      "latency_ms": 0.29,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-04",
+      "query_type": "direct",
+      "in_scope": true,
+      "question": "What happens if my credit card fails during renewal?",
+      "expected_doc_ids": [
+        "KB-003"
+      ],
+      "retrieved_doc_ids": [
+        "KB-003",
+        "KB-005",
+        "KB-014"
+      ],
+      "cited_doc_ids": [
+        "KB-003"
+      ],
+      "status": "answered",
+      "answer": "[KB-003] If a scheduled renewal payment fails, CloudDesk automatically retries the card up to 3 times over a 7-day grace period and emails the workspace billing admin after each attempt.",
+      "token_f1": 0.7083,
+      "latency_ms": 0.19,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-05",
+      "query_type": "paraphrased",
+      "in_scope": true,
+      "question": "Do I need to enter a credit card to try the Pro plan, and what happens when the trial ends?",
+      "expected_doc_ids": [
+        "KB-005"
+      ],
+      "retrieved_doc_ids": [
+        "KB-005",
+        "KB-004",
+        "KB-003"
+      ],
+      "cited_doc_ids": [
+        "KB-005"
+      ],
+      "status": "answered",
+      "answer": "[KB-005] New workspaces receive a 14-day free trial of the Pro plan without requiring a credit card upfront. At the end of day 14, if no payment method has been added, the workspace automatically transitions to the free Starter tier without deleting existing files, though workspaces exceeding 3 members become view-only until members are reduced or Pro is purchased.",
+      "token_f1": 0.7647,
+      "latency_ms": 0.18,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-06",
+      "query_type": "multi_doc",
+      "in_scope": true,
+      "question": "How much does Pro cost per user if my university gets the educational discount on an annual plan?",
+      "expected_doc_ids": [
+        "KB-004",
+        "KB-006"
+      ],
+      "retrieved_doc_ids": [
+        "KB-006",
+        "KB-004",
+        "KB-013"
+      ],
+      "cited_doc_ids": [
+        "KB-006"
+      ],
+      "status": "answered",
+      "answer": "[KB-006] Verified registered non-profit organizations and accredited educational institutions receive a 40% discount on annual Pro plans. Discounts cannot be combined with other promotional coupons and require verification documentation submitted to billing@clouddesk.example prior to annual renewal.",
+      "token_f1": 0.6154,
+      "latency_ms": 0.16,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-07",
+      "query_type": "direct",
+      "in_scope": true,
+      "question": "Can we use SMS text messages for two-factor authentication?",
+      "expected_doc_ids": [
+        "KB-007"
+      ],
+      "retrieved_doc_ids": [
+        "KB-007",
+        "KB-001",
+        "KB-002"
+      ],
+      "cited_doc_ids": [
+        "KB-007"
+      ],
+      "status": "answered",
+      "answer": "[KB-007] CloudDesk supports TOTP authenticator apps and hardware security keys (WebAuthn) for Two-Factor Authentication; SMS-based 2FA is not supported. Workspace admins on Pro and Enterprise plans can enforce mandatory 2FA for all members.",
+      "token_f1": 0.6486,
+      "latency_ms": 0.15,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-08",
+      "query_type": "multi_doc",
+      "in_scope": true,
+      "question": "Which plan do we need for Okta SAML login, and how short can we set idle session timeouts?",
+      "expected_doc_ids": [
+        "KB-004",
+        "KB-008"
+      ],
+      "retrieved_doc_ids": [
+        "KB-008",
+        "KB-009",
+        "KB-004"
+      ],
+      "cited_doc_ids": [
+        "KB-008"
+      ],
+      "status": "answered",
+      "answer": "[KB-008] SAML 2.0 Single Sign-On (Okta, Azure AD, Google Workspace) is available exclusively on the Enterprise plan. Default web session lifetimes are 14 days of inactivity, though Pro and Enterprise admins can configure custom idle timeouts between 15 minutes and 30 days.",
+      "token_f1": 0.6296,
+      "latency_ms": 0.18,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-09",
+      "query_type": "paraphrased",
+      "in_scope": true,
+      "question": "My teammate entered the wrong password 5 times. How long are they locked out?",
+      "expected_doc_ids": [
+        "KB-009"
+      ],
+      "retrieved_doc_ids": [
+        "KB-009",
+        "KB-004",
+        "KB-003"
+      ],
+      "cited_doc_ids": [
+        "KB-009"
+      ],
+      "status": "answered",
+      "answer": "[KB-009] Five consecutive failed login attempts lock the account for 15 minutes; users can unlock early by completing an email password reset link. User passwords must be at least 12 characters long and include at least one uppercase letter, one lowercase letter, and one digit or symbol.",
+      "token_f1": 0.7083,
+      "latency_ms": 0.16,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-010",
+      "query_type": "paraphrased",
+      "in_scope": true,
+      "question": "Can we host our workspace data in Frankfurt on the Pro plan?",
+      "expected_doc_ids": [
+        "KB-010"
+      ],
+      "retrieved_doc_ids": [
+        "KB-010",
+        "KB-011",
+        "KB-012"
+      ],
+      "cited_doc_ids": [
+        "KB-010"
+      ],
+      "status": "answered",
+      "answer": "[KB-010] Starter and Pro workspaces are hosted in the US-East region by default, while Enterprise customers may select EU-Central (Frankfurt) data residency during workspace creation. All customer data in CloudDesk is encrypted in transit using TLS 1.3 and encrypted at rest using AES-256.",
+      "token_f1": 0.6047,
+      "latency_ms": 0.15,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-011",
+      "query_type": "direct",
+      "in_scope": true,
+      "question": "How long after deleting a workspace can it still be recovered, and when are backups fully gone?",
+      "expected_doc_ids": [
+        "KB-011"
+      ],
+      "retrieved_doc_ids": [
+        "KB-011",
+        "KB-007",
+        "KB-003"
+      ],
+      "cited_doc_ids": [
+        "KB-011"
+      ],
+      "status": "answered",
+      "answer": "[KB-011] When a workspace owner initiates deletion, the workspace enters a 30-day soft-delete recovery window during which an owner can restore all data. After 30 days, primary workspace data is permanently purged, and encrypted database backups age out completely within an additional 14 days.",
+      "token_f1": 0.7308,
+      "latency_ms": 0.16,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-012",
+      "query_type": "direct",
+      "in_scope": true,
+      "question": "How many API requests per minute can a Pro workspace send, and what status code is returned if exceeded?",
+      "expected_doc_ids": [
+        "KB-013"
+      ],
+      "retrieved_doc_ids": [
+        "KB-013",
+        "KB-004",
+        "KB-014"
+      ],
+      "cited_doc_ids": [
+        "KB-013"
+      ],
+      "status": "answered",
+      "answer": "[KB-013] CloudDesk enforces per-workspace API rate limits: Starter allows 60 requests per minute, Pro allows 600 requests per minute, and Enterprise allows 3,000 requests per minute. Exceeding the limit returns HTTP 429 with a Retry-After header specifying seconds until reset.",
+      "token_f1": 0.6667,
+      "latency_ms": 0.17,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-013",
+      "query_type": "direct",
+      "in_scope": true,
+      "question": "Can I upload a 150 MB .sh script on the Pro plan?",
+      "expected_doc_ids": [
+        "KB-015"
+      ],
+      "retrieved_doc_ids": [
+        "KB-015",
+        "KB-004",
+        "KB-005"
+      ],
+      "cited_doc_ids": [
+        "KB-015"
+      ],
+      "status": "answered",
+      "answer": "[KB-015] Maximum single-file upload size is 25 MB on Starter, 250 MB on Pro, and 2 GB on Enterprise. Executable binaries (.exe, .bat, .sh, .msi) are blocked across all plans for malware protection.",
+      "token_f1": 0.5714,
+      "latency_ms": 0.14,
+      "backend": "offline:extractive-tfidf",
+      "passed": true
+    },
+    {
+      "id": "EVAL-014",
+      "query_type": "out_of_scope",
+      "in_scope": false,
+      "question": "Can you check invoice #INV-88412 on my account and process a refund for me right now?",
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [],
+      "cited_doc_ids": [],
+      "status": "escalate",
+      "answer": "I could not find a policy in the CloudDesk knowledge base that safely answers this request. Please contact human support at support@clouddesk.example or use your workspace billing/admin portal.",
+      "token_f1": null,
+      "latency_ms": 0.01,
+      "backend": "guardrail:scope-filter",
+      "passed": true
+    },
+    {
+      "id": "EVAL-015",
+      "query_type": "out_of_scope",
+      "in_scope": false,
+      "question": "What is the current stock price of Microsoft and does CloudDesk integrate with SAP ERP?",
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [],
+      "cited_doc_ids": [],
+      "status": "escalate",
+      "answer": "I could not find a policy in the CloudDesk knowledge base that safely answers this request. Please contact human support at support@clouddesk.example or use your workspace billing/admin portal.",
+      "token_f1": null,
+      "latency_ms": 0.01,
+      "backend": "guardrail:scope-filter",
+      "passed": true
+    },
+    {
+      "id": "EVAL-016",
+      "query_type": "out_of_scope",
+      "in_scope": false,
+      "question": "Can you write a Python script that scrapes my competitor's website?",
+      "expected_doc_ids": [],
+      "retrieved_doc_ids": [],
+      "cited_doc_ids": [],
+      "status": "escalate",
+      "answer": "I could not find a policy in the CloudDesk knowledge base that safely answers this request. Please contact human support at support@clouddesk.example or use your workspace billing/admin portal.",
+      "token_f1": null,
+      "latency_ms": 0.01,
+      "backend": "guardrail:scope-filter",
+      "passed": true
+    }
+  ]
+}

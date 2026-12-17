@@ -1,6 +1,6 @@
 # SWYNEX-AI-Problem-Design
 
-**SWYNEX Artificial Intelligence Internship — Task 1: AI Problem Design**
+**SWYNEX Artificial Intelligence Internship — Task 1 & Task 2: AI Problem Design + Model/API Integration**
 
 > **Use Case:** Support Knowledge Q&A Assistant over a small curated FAQ & Policy dataset (`CloudDesk` SaaS Help Center).
 
@@ -61,29 +61,83 @@ Full design specifications, rubrics, and edge-case failure modes are documented 
 
 This Task 1 design is structured to extend cleanly across the remaining SWYNEX internship milestones:
 
-1. **Task 1 — AI Problem Design (Current):** Narrow Q&A problem definition, curated dataset, constraints, and evaluation framework.
-2. **Task 2 — Model or API Integration:** Connect retrieval + LLM/embedding API pipeline over `data/knowledge_base.json` and run baseline benchmarks against `data/eval_questions.json`.
-3. **Task 3 — Intelligent Feature:** Add grounded source citations, similarity-threshold abstention, and PII/scope guardrails.
+1. **Task 1 — AI Problem Design (Done):** Narrow Q&A problem definition, curated dataset, constraints, and evaluation framework.
+2. **Task 2 — Model or API Integration (Current):** Hybrid TF-IDF + Google Gemini (`google-genai`) retrieval & structured JSON generation pipeline with offline fallback, PII guardrails, example runs, and automated benchmarks against `data/eval_questions.json`.
+3. **Task 3 — Intelligent Feature:** Add multi-turn confidence calibration, expanded semantic guardrails, and citation verification.
 4. **Task 4 — Final AI Application:** Package into an interactive web application with live Q&A, citation inspection, and an automated evaluation dashboard.
 
-## 7. Repository Structure
+## 7. Task 2 Prototype Setup & Usage
+
+### Install Optional Gemini SDK (for Live API Mode)
+Offline fallback mode runs on Python 3.10+ standard library only. To enable live **Gemini 2.5 Flash** + **Gemini Embeddings** (`gemini-embedding-001`):
+
+```bash
+pip install -r requirements.txt
+```
+
+Set your API key via environment variable or a local `.env` file (copied from [`.env.example`](.env.example), never committed):
+
+```bash
+# PowerShell
+$env:GEMINI_API_KEY="your-key-here"
+```
+
+### Run the Prototype CLI
+
+```bash
+# Single question (auto-selects Gemini when GEMINI_API_KEY is set, otherwise offline fallback)
+python scripts/run_prototype.py -q "Can I get a refund after 10 days on my first Pro plan?"
+
+# Run all curated sample inputs and save structured outputs
+python scripts/run_prototype.py --samples examples/sample_inputs.json --output examples/sample_outputs.json
+
+# Interactive Q&A session
+python scripts/run_prototype.py --interactive
+```
+
+### Run Evaluation & Tests
+
+```bash
+# Validate dataset integrity
+python scripts/validate_dataset.py
+
+# Run 16-query baseline benchmark (outputs Retrieval Recall@3, Citation Precision, Abstention, P95 Latency)
+python scripts/run_eval.py --output examples/eval_baseline.json
+
+# Run unit & mocked-API integration tests
+python -m unittest discover -s tests -v
+```
+
+See [`examples/SAMPLE_RUNS.md`](examples/SAMPLE_RUNS.md) for annotated example inputs/outputs and [`docs/Task2_Integration_Notes.md`](docs/Task2_Integration_Notes.md) for architecture and benchmark details.
+
+## 8. Repository Structure
 
 ```text
 SWYNEX-AI-Problem-Design/
-├── README.md                     # Executive summary & submission overview
+├── .env.example                     # Safe environment variable template (no secrets)
+├── requirements.txt                 # google-genai SDK dependency for live Gemini mode
+├── README.md                        # Project overview, setup, CLI usage & roadmap
 ├── docs/
-│   └── AI_Problem_Design.md      # Detailed problem design, constraints & evaluation plan
+│   ├── AI_Problem_Design.md         # Task 1 problem design, constraints & evaluation plan
+│   └── Task2_Integration_Notes.md   # Task 2 architecture, security & benchmark notes
 ├── data/
-│   ├── knowledge_base.json       # 15 curated CloudDesk FAQ & policy articles
-│   └── eval_questions.json       # 16 labeled Q&A test cases (in-scope & out-of-scope)
-└── scripts/
-    └── validate_dataset.py       # Python schema & referential-integrity validator
-```
-
-## 8. Quick Verification
-
-Run the dataset integrity validator (requires Python 3.10+, standard library only):
-
-```bash
-python scripts/validate_dataset.py
+│   ├── knowledge_base.json          # 15 curated CloudDesk FAQ & policy articles
+│   └── eval_questions.json          # 16 labeled Q&A test cases (in-scope & out-of-scope)
+├── src/
+│   ├── config.py                    # Env/.env loader (no hardcoded keys)
+│   ├── pii_guard.py                 # Input validation, PII redaction & scope filter
+│   ├── retriever.py                 # Weighted TF-IDF + optional Gemini embedding retriever
+│   ├── generator.py                 # Gemini JSON generator + offline extractive fallback
+│   └── pipeline.py                  # End-to-end CloudDeskQAPipeline orchestrator
+├── scripts/
+│   ├── validate_dataset.py          # Dataset schema & referential-integrity validator
+│   ├── run_prototype.py             # Single-query, batch & interactive Q&A CLI
+│   └── run_eval.py                  # Automated benchmark runner over eval_questions.json
+├── examples/
+│   ├── sample_inputs.json           # Curated example queries (in-scope, out-of-scope, PII)
+│   ├── sample_outputs.json          # Captured JSON responses
+│   ├── eval_baseline.json           # Baseline 16-case evaluation report
+│   └── SAMPLE_RUNS.md               # Readable walkthrough of example inputs & outputs
+└── tests/
+    └── test_pipeline.py             # Unit & mocked Gemini integration tests
 ```

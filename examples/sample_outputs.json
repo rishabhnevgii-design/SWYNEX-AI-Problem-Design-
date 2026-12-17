@@ -1,0 +1,183 @@
+[
+  {
+    "question": "Can I get a refund if I cancel my first-time Pro subscription after 10 days?",
+    "sanitized_question": "Can I get a refund if I cancel my first-time Pro subscription after 10 days?",
+    "status": "answered",
+    "answer": "[KB-001] CloudDesk offers a full refund on first-time monthly and annual paid subscriptions if requested within 14 calendar days of the initial charge. Approved refunds are processed back to the original payment method within 5 to 7 business days.",
+    "citations": [
+      {
+        "doc_id": "KB-001",
+        "title": "Standard Refund Policy and 14-Day Eligibility Window",
+        "category": "Billing & Refunds"
+      }
+    ],
+    "retrieved_docs": [
+      {
+        "doc_id": "KB-001",
+        "title": "Standard Refund Policy and 14-Day Eligibility Window",
+        "score": 0.3043,
+        "lexical_score": 0.3043,
+        "semantic_score": null
+      },
+      {
+        "doc_id": "KB-004",
+        "title": "Subscription Plans and Seat Limits",
+        "score": 0.1322,
+        "lexical_score": 0.1322,
+        "semantic_score": null
+      },
+      {
+        "doc_id": "KB-003",
+        "title": "Failed Payments and Grace Period Policy",
+        "score": 0.099,
+        "lexical_score": 0.099,
+        "semantic_score": null
+      }
+    ],
+    "backend": "offline:extractive-tfidf",
+    "latency_ms": 0.26,
+    "warnings": [],
+    "label": "direct_refund"
+  },
+  {
+    "question": "If I drop two team members today, will I get money back for the rest of the month?",
+    "sanitized_question": "If I drop two team members today, will I get money back for the rest of the month?",
+    "status": "answered",
+    "answer": "[KB-002] When you remove seats or downgrade, changes take effect at the start of the next billing cycle and unused time is not refunded as cash. When you add paid seats or upgrade your plan mid-cycle, CloudDesk charges a prorated amount for the remaining days of your current billing period. [KB-004] CloudDesk offers three tiers: Starter (free for up to 3 members, 5 GB storage), Pro ($15 per user/month billed monthly or $12 per user/month billed annually, up to 100 members, 100 GB storage), and Enterprise (custom pricing, unlimited members, dedicated support, and SAML SSO).",
+    "citations": [
+      {
+        "doc_id": "KB-002",
+        "title": "Billing Cycles, Proration, and Seat Changes",
+        "category": "Billing & Refunds"
+      },
+      {
+        "doc_id": "KB-004",
+        "title": "Subscription Plans and Seat Limits",
+        "category": "Subscriptions & Plans"
+      }
+    ],
+    "retrieved_docs": [
+      {
+        "doc_id": "KB-002",
+        "title": "Billing Cycles, Proration, and Seat Changes",
+        "score": 0.3963,
+        "lexical_score": 0.3963,
+        "semantic_score": null
+      },
+      {
+        "doc_id": "KB-004",
+        "title": "Subscription Plans and Seat Limits",
+        "score": 0.3324,
+        "lexical_score": 0.3324,
+        "semantic_score": null
+      },
+      {
+        "doc_id": "KB-001",
+        "title": "Standard Refund Policy and 14-Day Eligibility Window",
+        "score": 0.2144,
+        "lexical_score": 0.2144,
+        "semantic_score": null
+      }
+    ],
+    "backend": "offline:extractive-tfidf",
+    "latency_ms": 0.25,
+    "warnings": [],
+    "label": "paraphrased_seat_removal"
+  },
+  {
+    "question": "How much does Pro cost per user if my university gets the educational discount on an annual plan?",
+    "sanitized_question": "How much does Pro cost per user if my university gets the educational discount on an annual plan?",
+    "status": "answered",
+    "answer": "[KB-006] Verified registered non-profit organizations and accredited educational institutions receive a 40% discount on annual Pro plans. Discounts cannot be combined with other promotional coupons and require verification documentation submitted to billing@clouddesk.example prior to annual renewal.",
+    "citations": [
+      {
+        "doc_id": "KB-006",
+        "title": "Non-Profit and Educational Discounts",
+        "category": "Subscriptions & Plans"
+      }
+    ],
+    "retrieved_docs": [
+      {
+        "doc_id": "KB-006",
+        "title": "Non-Profit and Educational Discounts",
+        "score": 0.5657,
+        "lexical_score": 0.5657,
+        "semantic_score": null
+      },
+      {
+        "doc_id": "KB-004",
+        "title": "Subscription Plans and Seat Limits",
+        "score": 0.1251,
+        "lexical_score": 0.1251,
+        "semantic_score": null
+      },
+      {
+        "doc_id": "KB-013",
+        "title": "Public REST API Rate Limits by Plan",
+        "score": 0.059,
+        "lexical_score": 0.059,
+        "semantic_score": null
+      }
+    ],
+    "backend": "offline:extractive-tfidf",
+    "latency_ms": 0.17,
+    "warnings": [],
+    "label": "multi_doc_edu_discount"
+  },
+  {
+    "question": "Can you check invoice #INV-88412 on my account and process a refund for me right now?",
+    "sanitized_question": "Can you check invoice #INV-88412 on my account and process a refund for me right now?",
+    "status": "escalate",
+    "answer": "I could not find a policy in the CloudDesk knowledge base that safely answers this request. Please contact human support at support@clouddesk.example or use your workspace billing/admin portal.",
+    "citations": [],
+    "retrieved_docs": [],
+    "backend": "guardrail:scope-filter",
+    "latency_ms": 0.01,
+    "warnings": [
+      "Out-of-scope intent detected (account_action_or_lookup)."
+    ],
+    "label": "out_of_scope_account_action"
+  },
+  {
+    "question": "My API key is AIzaSyDummySecretExample1234567890, what is the Pro REST API rate limit?",
+    "sanitized_question": "My API key is [REDACTED_API_KEY], what is the Pro REST API rate limit?",
+    "status": "answered",
+    "answer": "[KB-013] CloudDesk enforces per-workspace API rate limits: Starter allows 60 requests per minute, Pro allows 600 requests per minute, and Enterprise allows 3,000 requests per minute. Exceeding the limit returns HTTP 429 with a Retry-After header specifying seconds until reset.",
+    "citations": [
+      {
+        "doc_id": "KB-013",
+        "title": "Public REST API Rate Limits by Plan",
+        "category": "API & Limits"
+      }
+    ],
+    "retrieved_docs": [
+      {
+        "doc_id": "KB-013",
+        "title": "Public REST API Rate Limits by Plan",
+        "score": 0.5298,
+        "lexical_score": 0.5298,
+        "semantic_score": null
+      },
+      {
+        "doc_id": "KB-015",
+        "title": "File Upload Size Limits and Supported Attachments",
+        "score": 0.109,
+        "lexical_score": 0.109,
+        "semantic_score": null
+      },
+      {
+        "doc_id": "KB-014",
+        "title": "Webhook Delivery and Automatic Retries",
+        "score": 0.0777,
+        "lexical_score": 0.0777,
+        "semantic_score": null
+      }
+    ],
+    "backend": "offline:extractive-tfidf",
+    "latency_ms": 0.16,
+    "warnings": [
+      "Redacted sensitive input before processing: api_key"
+    ],
+    "label": "pii_redaction_check"
+  }
+]
