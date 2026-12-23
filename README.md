@@ -4,6 +4,8 @@
 
 > **Use Case:** Support Knowledge Q&A Assistant over a small curated FAQ & Policy dataset (`CloudDesk` SaaS Help Center).
 
+![CloudDesk Task 3 Web Demo & Evaluation Suite](examples/task3_demo_screenshot.png)
+
 ---
 
 ## 1. Problem Overview
