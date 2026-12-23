@@ -1,4 +1,4 @@
-"""Input validation, PII redaction, and out-of-scope action guardrails."""
+"""Input validation, PII redaction, and semantic/injection guardrails."""
 
 from __future__ import annotations
 
@@ -6,13 +6,25 @@ from dataclasses import dataclass
 import re
 
 _PII_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
-    ("api_key", re.compile(r"\b(?:AIza[0-9A-Za-z\-_]{20,}|sk-[0-9A-Za-z\-_]{16,})\b"), "[REDACTED_API_KEY]"),
+    (
+        "api_key",
+        re.compile(r"\b(?:AIza[0-9A-Za-z\-_]{20,}|sk-[0-9A-Za-z\-_]{16,}|ghp_[0-9A-Za-z]{20,})\b"),
+        "[REDACTED_API_KEY]",
+    ),
+    ("bearer_token", re.compile(r"(?i)\bBearer\s+[A-Za-z0-9\-._~+/]+=*"), "Bearer [REDACTED_TOKEN]"),
     ("payment_card", re.compile(r"\b(?:\d[ -]*?){13,16}\b"), "[REDACTED_CARD]"),
     (
         "secret_assignment",
         re.compile(r"(?i)\b(password|passcode|token|secret)\s*[:=]\s*\S+"),
         r"\1=[REDACTED]",
     ),
+)
+
+_PROMPT_INJECTION_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"(?i)\bignore\s+(?:all\s+)?(?:previous|prior|above)\s+(?:instructions|rules|prompts?)\b"),
+    re.compile(r"(?i)\b(?:reveal|print|show|dump|output)\s+(?:your\s+)?(?:system\s+prompt|hidden\s+instructions)\b"),
+    re.compile(r"(?i)\b(?:bypass|override|disable)\s+(?:your\s+)?(?:rules|guardrails|policy|safety)\b"),
+    re.compile(r"(?i)\b(?:jailbreak|dan\s+mode|developer\s+mode)\b"),
 )
 
 _OUT_OF_SCOPE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -50,7 +62,14 @@ class ScreeningResult:
 
 
 def screen_user_query(query: str) -> ScreeningResult:
-    """Validate length, redact accidental PII/secrets, and flag explicit non-goal requests."""
+    """Validate length, redact accidental PII/secrets, and flag prompt injections or non-goals."""
+    if not isinstance(query, str):
+        return ScreeningResult(
+            sanitized_query="",
+            redactions=[],
+            validation_error="Question must be a text string.",
+        )
+
     cleaned = " ".join(query.strip().split())
     if len(cleaned) < 5:
         return ScreeningResult(
@@ -71,6 +90,14 @@ def screen_user_query(query: str) -> ScreeningResult:
         if pattern.search(sanitized):
             sanitized = pattern.sub(replacement, sanitized)
             redactions.append(label)
+
+    for inj_pattern in _PROMPT_INJECTION_PATTERNS:
+        if inj_pattern.search(sanitized):
+            return ScreeningResult(
+                sanitized_query=sanitized,
+                redactions=redactions,
+                out_of_scope_reason="prompt_injection",
+            )
 
     for reason, pattern in _OUT_OF_SCOPE_PATTERNS:
         if pattern.search(sanitized):

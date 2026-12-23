@@ -1,6 +1,6 @@
 # SWYNEX-AI-Problem-Design
 
-**SWYNEX Artificial Intelligence Internship — Task 1 & Task 2: AI Problem Design + Model/API Integration**
+**SWYNEX Artificial Intelligence Internship — Tasks 1–3: AI Problem Design, Model Integration & Intelligent Feature**
 
 > **Use Case:** Support Knowledge Q&A Assistant over a small curated FAQ & Policy dataset (`CloudDesk` SaaS Help Center).
 
@@ -62,9 +62,9 @@ Full design specifications, rubrics, and edge-case failure modes are documented 
 This Task 1 design is structured to extend cleanly across the remaining SWYNEX internship milestones:
 
 1. **Task 1 — AI Problem Design (Done):** Narrow Q&A problem definition, curated dataset, constraints, and evaluation framework.
-2. **Task 2 — Model or API Integration (Current):** Hybrid TF-IDF + Google Gemini (`google-genai`) retrieval & structured JSON generation pipeline with offline fallback, PII guardrails, example runs, and automated benchmarks against `data/eval_questions.json`.
-3. **Task 3 — Intelligent Feature:** Add multi-turn confidence calibration, expanded semantic guardrails, and citation verification.
-4. **Task 4 — Final AI Application:** Package into an interactive web application with live Q&A, citation inspection, and an automated evaluation dashboard.
+2. **Task 2 — Model or API Integration (Done):** Hybrid TF-IDF + Google Gemini (`google-genai`) retrieval & structured JSON generation pipeline with offline fallback, PII guardrails, example runs, and automated benchmarks against `data/eval_questions.json`.
+3. **Task 3 — Intelligent Feature (Current / Done):** Added multi-turn follow-up context resolution, confidence calibration, grounded citation verification (`src/verifier.py`), prompt-injection guardrails, resilient API error fallback, Task 3 evaluation & failure cases (`scripts/run_task3_eval.py`), and a zero-dependency web demo (`scripts/web_demo.py`).
+4. **Task 4 — Final AI Application:** Package into a production-ready deployment with extended observability and dashboarding.
 
 ## 7. Task 2 Prototype Setup & Usage
 
@@ -104,11 +104,17 @@ python scripts/validate_dataset.py
 # Run 16-query baseline benchmark (outputs Retrieval Recall@3, Citation Precision, Abstention, P95 Latency)
 python scripts/run_eval.py --output examples/eval_baseline.json
 
+# Run Task 3 intelligent-feature evaluation & failure-case suite
+python scripts/run_task3_eval.py --output examples/task3_eval_report.json
+
+# Launch zero-dependency interactive web demo (Task 3 UI)
+python scripts/web_demo.py
+
 # Run unit & mocked-API integration tests
 python -m unittest discover -s tests -v
 ```
 
-See [`examples/SAMPLE_RUNS.md`](examples/SAMPLE_RUNS.md) for annotated example inputs/outputs and [`docs/Task2_Integration_Notes.md`](docs/Task2_Integration_Notes.md) for architecture and benchmark details.
+See [`examples/SAMPLE_RUNS.md`](examples/SAMPLE_RUNS.md) for Task 2 walkthroughs, [`examples/Task3_Evaluation_and_Failure_Cases.md`](examples/Task3_Evaluation_and_Failure_Cases.md) for Task 3 evaluation/failure cases, and [`docs/Task2_Integration_Notes.md`](docs/Task2_Integration_Notes.md) for architecture details.
 
 ## 8. Repository Structure
 
