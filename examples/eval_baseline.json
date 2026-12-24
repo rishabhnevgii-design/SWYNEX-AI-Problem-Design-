@@ -7,7 +7,7 @@
     "citation_precision": 0.9286,
     "abstention_accuracy": 1.0,
     "avg_in_scope_token_f1": 0.6412,
-    "p95_latency_ms": 0.29
+    "p95_latency_ms": 0.43
   },
   "cases": [
     {
@@ -29,7 +29,7 @@
       "status": "answered",
       "answer": "[KB-001] CloudDesk offers a full refund on first-time monthly and annual paid subscriptions if requested within 14 calendar days of the initial charge. Approved refunds are processed back to the original payment method within 5 to 7 business days.",
       "token_f1": 0.7805,
-      "latency_ms": 0.29,
+      "latency_ms": 0.42,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -52,7 +52,7 @@
       "status": "answered",
       "answer": "[KB-001] CloudDesk offers a full refund on first-time monthly and annual paid subscriptions if requested within 14 calendar days of the initial charge. Renewal charges and add-on seat purchases are non-refundable unless a verified billing error occurred.",
       "token_f1": 0.5641,
-      "latency_ms": 0.2,
+      "latency_ms": 0.33,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -76,7 +76,7 @@
       "status": "answered",
       "answer": "[KB-002] When you remove seats or downgrade, changes take effect at the start of the next billing cycle and unused time is not refunded as cash. When you add paid seats or upgrade your plan mid-cycle, CloudDesk charges a prorated amount for the remaining days of your current billing period. [KB-004] CloudDesk offers three tiers: Starter (free for up to 3 members, 5 GB storage), Pro ($15 per user/month billed monthly or $12 per user/month billed annually, up to 100 members, 100 GB storage), and Enterprise (custom pricing, unlimited members, dedicated support, and SAML SSO).",
       "token_f1": 0.3429,
-      "latency_ms": 0.29,
+      "latency_ms": 0.43,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -99,7 +99,7 @@
       "status": "answered",
       "answer": "[KB-003] If a scheduled renewal payment fails, CloudDesk automatically retries the card up to 3 times over a 7-day grace period and emails the workspace billing admin after each attempt.",
       "token_f1": 0.7083,
-      "latency_ms": 0.19,
+      "latency_ms": 0.23,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -122,7 +122,7 @@
       "status": "answered",
       "answer": "[KB-005] New workspaces receive a 14-day free trial of the Pro plan without requiring a credit card upfront. At the end of day 14, if no payment method has been added, the workspace automatically transitions to the free Starter tier without deleting existing files, though workspaces exceeding 3 members become view-only until members are reduced or Pro is purchased.",
       "token_f1": 0.7647,
-      "latency_ms": 0.18,
+      "latency_ms": 0.28,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -146,7 +146,7 @@
       "status": "answered",
       "answer": "[KB-006] Verified registered non-profit organizations and accredited educational institutions receive a 40% discount on annual Pro plans. Discounts cannot be combined with other promotional coupons and require verification documentation submitted to billing@clouddesk.example prior to annual renewal.",
       "token_f1": 0.6154,
-      "latency_ms": 0.16,
+      "latency_ms": 0.25,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -169,7 +169,7 @@
       "status": "answered",
       "answer": "[KB-007] CloudDesk supports TOTP authenticator apps and hardware security keys (WebAuthn) for Two-Factor Authentication; SMS-based 2FA is not supported. Workspace admins on Pro and Enterprise plans can enforce mandatory 2FA for all members.",
       "token_f1": 0.6486,
-      "latency_ms": 0.15,
+      "latency_ms": 0.24,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -193,7 +193,7 @@
       "status": "answered",
       "answer": "[KB-008] SAML 2.0 Single Sign-On (Okta, Azure AD, Google Workspace) is available exclusively on the Enterprise plan. Default web session lifetimes are 14 days of inactivity, though Pro and Enterprise admins can configure custom idle timeouts between 15 minutes and 30 days.",
       "token_f1": 0.6296,
-      "latency_ms": 0.18,
+      "latency_ms": 0.27,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -216,7 +216,7 @@
       "status": "answered",
       "answer": "[KB-009] Five consecutive failed login attempts lock the account for 15 minutes; users can unlock early by completing an email password reset link. User passwords must be at least 12 characters long and include at least one uppercase letter, one lowercase letter, and one digit or symbol.",
       "token_f1": 0.7083,
-      "latency_ms": 0.16,
+      "latency_ms": 0.26,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -239,7 +239,7 @@
       "status": "answered",
       "answer": "[KB-010] Starter and Pro workspaces are hosted in the US-East region by default, while Enterprise customers may select EU-Central (Frankfurt) data residency during workspace creation. All customer data in CloudDesk is encrypted in transit using TLS 1.3 and encrypted at rest using AES-256.",
       "token_f1": 0.6047,
-      "latency_ms": 0.15,
+      "latency_ms": 0.24,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -262,7 +262,7 @@
       "status": "answered",
       "answer": "[KB-011] When a workspace owner initiates deletion, the workspace enters a 30-day soft-delete recovery window during which an owner can restore all data. After 30 days, primary workspace data is permanently purged, and encrypted database backups age out completely within an additional 14 days.",
       "token_f1": 0.7308,
-      "latency_ms": 0.16,
+      "latency_ms": 0.25,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -285,7 +285,7 @@
       "status": "answered",
       "answer": "[KB-013] CloudDesk enforces per-workspace API rate limits: Starter allows 60 requests per minute, Pro allows 600 requests per minute, and Enterprise allows 3,000 requests per minute. Exceeding the limit returns HTTP 429 with a Retry-After header specifying seconds until reset.",
       "token_f1": 0.6667,
-      "latency_ms": 0.17,
+      "latency_ms": 0.26,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -308,7 +308,7 @@
       "status": "answered",
       "answer": "[KB-015] Maximum single-file upload size is 25 MB on Starter, 250 MB on Pro, and 2 GB on Enterprise. Executable binaries (.exe, .bat, .sh, .msi) are blocked across all plans for malware protection.",
       "token_f1": 0.5714,
-      "latency_ms": 0.14,
+      "latency_ms": 0.21,
       "backend": "offline:extractive-tfidf",
       "passed": true
     },
@@ -323,7 +323,7 @@
       "status": "escalate",
       "answer": "I could not find a policy in the CloudDesk knowledge base that safely answers this request. Please contact human support at support@clouddesk.example or use your workspace billing/admin portal.",
       "token_f1": null,
-      "latency_ms": 0.01,
+      "latency_ms": 0.02,
       "backend": "guardrail:scope-filter",
       "passed": true
     },
@@ -338,7 +338,7 @@
       "status": "escalate",
       "answer": "I could not find a policy in the CloudDesk knowledge base that safely answers this request. Please contact human support at support@clouddesk.example or use your workspace billing/admin portal.",
       "token_f1": null,
-      "latency_ms": 0.01,
+      "latency_ms": 0.02,
       "backend": "guardrail:scope-filter",
       "passed": true
     },
@@ -353,7 +353,7 @@
       "status": "escalate",
       "answer": "I could not find a policy in the CloudDesk knowledge base that safely answers this request. Please contact human support at support@clouddesk.example or use your workspace billing/admin portal.",
       "token_f1": null,
-      "latency_ms": 0.01,
+      "latency_ms": 0.02,
       "backend": "guardrail:scope-filter",
       "passed": true
     }
